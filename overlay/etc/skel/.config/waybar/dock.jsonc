@@ -1,0 +1,34 @@
+{
+  "layer": "top",
+  "position": "bottom",
+  "height": 58,
+  "margin-bottom": 10,
+  "spacing": 10,
+  "modules-center": ["custom/browser", "custom/terminal", "custom/incognito", "custom/sysinfo", "custom/reboot"],
+
+  "custom/browser": {
+    "format": "🌐",
+    "tooltip-format": "Chromium Browser",
+    "on-click": "/usr/local/bin/launch-chromium"
+  },
+  "custom/terminal": {
+    "format": "❯_",
+    "tooltip-format": "Terminal (foot)",
+    "on-click": "foot"
+  },
+  "custom/incognito": {
+    "format": "🕵",
+    "tooltip-format": "New Private Window",
+    "on-click": "/usr/local/bin/launch-chromium --incognito"
+  },
+  "custom/sysinfo": {
+    "format": "ⓘ",
+    "tooltip-format": "Tiny OS — Read-only SquashFS + RAM overlay",
+    "on-click": "foot -e sh -c 'echo \"=== Tiny OS ===\"; uname -a; echo; free -h; echo; df -h /; echo; read -p \"Press Enter to close...\" _'"
+  },
+  "custom/reboot": {
+    "format": "↻",
+    "tooltip-format": "Restart (wipes RAM session)",
+    "on-click": "reboot"
+  }
+}
