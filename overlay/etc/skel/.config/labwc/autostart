@@ -1,0 +1,6 @@
+# Autostart for Tiny OS macOS-inspired Wayland session
+swaybg -i /usr/share/wallpapers/tiny-os.svg -m fill &
+waybar -c /etc/skel/.config/waybar/topbar.jsonc -s /etc/skel/.config/waybar/topbar.css &
+waybar -c /etc/skel/.config/waybar/dock.jsonc -s /etc/skel/.config/waybar/dock.css &
+sleep 1
+/usr/local/bin/launch-chromium &
