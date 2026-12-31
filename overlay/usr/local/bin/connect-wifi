@@ -1,0 +1,29 @@
+#!/bin/sh
+# Simple Wi-Fi helper for TinyChromeOS (run as root on tty2 if needed).
+# Usage: connect-wifi <SSID> <PASSPHRASE>
+
+set -eu
+
+if [ "$#" -lt 2 ]; then
+    echo "Usage: connect-wifi <SSID> <PASSPHRASE>"
+    exit 1
+fi
+
+SSID="$1"
+PSK="$2"
+
+IFACE="$(ls /sys/class/net | grep -E '^(wl|wlan)' | head -n 1 || true)"
+if [ -z "$IFACE" ]; then
+    echo "No wireless interface detected. Check if your adapter firmware is included."
+    exit 1
+fi
+
+CONF="/run/wpa_supplicant.conf"
+umask 077
+wpa_passphrase "$SSID" "$PSK" > "$CONF"
+
+killall wpa_supplicant 2>/dev/null || true
+ip link set "$IFACE" up
+wpa_supplicant -B -i "$IFACE" -c "$CONF"
+dhcpcd "$IFACE"
+echo "Connected $IFACE to $SSID"
