@@ -1,0 +1,30 @@
+#!/bin/sh
+# Launches sandboxed Chromium on Wayland with Intel/AMD iGPU acceleration.
+set -eu
+
+HOME_URL="${CHROME_HOME_URL:-https://duckduckgo.com}"
+PROFILE_DIR="/tmp/chromium-profile"
+mkdir -p "$PROFILE_DIR"
+
+GPU_FLAGS=""
+if [ -e /dev/dri/renderD128 ]; then
+    GPU_FLAGS="--ignore-gpu-blocklist --enable-gpu-rasterization --enable-zero-copy --enable-features=VaapiVideoDecoder"
+else
+    GPU_FLAGS="--disable-gpu-compositing"
+fi
+
+# Note: Sandbox stays ON (do NOT pass --no-sandbox!)
+exec chromium \
+    --ozone-platform=wayland \
+    --enable-wayland-ime \
+    --user-data-dir="$PROFILE_DIR" \
+    --no-first-run \
+    --no-default-browser-check \
+    --disable-dev-shm-usage \
+    --disable-background-networking \
+    --disable-sync \
+    --disable-translate \
+    --disable-features=MediaRouter \
+    $GPU_FLAGS \
+    "$@" \
+    "$HOME_URL"
