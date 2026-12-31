@@ -1,0 +1,48 @@
+{
+  "layer": "top",
+  "position": "top",
+  "height": 28,
+  "spacing": 8,
+  "modules-left": ["custom/logo", "custom/appname", "wlr/taskbar"],
+  "modules-center": ["clock"],
+  "modules-right": ["memory", "cpu", "network", "custom/power"],
+
+  "custom/logo": {
+    "format": "◆",
+    "tooltip-format": "Tiny OS — Read-Only Memory-Resident OS",
+    "on-click": "/usr/local/bin/launch-chromium"
+  },
+  "custom/appname": {
+    "format": "Tiny OS",
+    "tooltip": false
+  },
+  "wlr/taskbar": {
+    "format": "{title:.18}",
+    "tooltip-format": "{title}",
+    "on-click": "activate",
+    "on-click-middle": "close",
+    "max-length": 20
+  },
+  "clock": {
+    "format": "{:%a %b %d  %I:%M %p}",
+    "tooltip-format": "{:%Y-%m-%d %H:%M:%S}"
+  },
+  "memory": {
+    "format": "RAM {percentage}%",
+    "tooltip-format": "{used:0.1f}G / {total:0.1f}G host RAM"
+  },
+  "cpu": {
+    "format": "CPU {usage}%"
+  },
+  "network": {
+    "format-ethernet": "Ethernet",
+    "format-wifi": "Wi-Fi {signalStrength}%",
+    "format-disconnected": "Offline",
+    "tooltip-format": "{ifname}: {ipaddr}"
+  },
+  "custom/power": {
+    "format": "⏻",
+    "tooltip-format": "Reboot Tiny OS",
+    "on-click": "loginctl reboot || reboot"
+  }
+}
