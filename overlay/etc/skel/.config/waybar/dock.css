@@ -1,0 +1,40 @@
+* {
+  font-family: "DejaVu Sans", sans-serif;
+  border: none;
+}
+
+window#waybar {
+  background: transparent;
+}
+
+.modules-center {
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  border-radius: 18px;
+  padding: 6px 14px;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.25);
+}
+
+#custom-browser,
+#custom-terminal,
+#custom-incognito,
+#custom-sysinfo,
+#custom-reboot {
+  font-size: 22px;
+  min-width: 44px;
+  min-height: 44px;
+  margin: 0 5px;
+  border-radius: 12px;
+  background: rgba(15, 23, 42, 0.06);
+  color: #0f172a;
+  transition: all 0.15s ease;
+}
+
+#custom-browser:hover,
+#custom-terminal:hover,
+#custom-incognito:hover,
+#custom-sysinfo:hover,
+#custom-reboot:hover {
+  background: rgba(37, 99, 235, 0.18);
+  color: #1d4ed8;
+}
