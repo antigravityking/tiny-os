@@ -1,0 +1,88 @@
+#!/bin/sh
+# Minimal initramfs init for Tiny OS
+# Mounts the read-only SquashFS root from the USB stick (or copies it to RAM
+# when booted with `toram`), creates an ephemeral tmpfs overlay in host RAM,
+# and switches root cleanly so nothing is ever written back to the USB.
+
+set -eu
+
+export PATH=/bin:/sbin:/usr/bin:/usr/sbin
+
+mount -t proc proc /proc
+mount -t sysfs sysfs /sys
+mount -t devtmpfs devtmpfs /dev
+mkdir -p /dev/pts /run /mnt/boot /mnt/ro /mnt/rw /mnt/root
+mount -t devpts devpts /dev/pts
+mount -t tmpfs -o mode=0755 tmpfs /run
+
+# Parse kernel cmdline
+BOOT_LABEL="TINYOS"
+TORAM=0
+for arg in $(cat /proc/cmdline); do
+    case "$arg" in
+        toram) TORAM=1 ;;
+        bootlabel=*) BOOT_LABEL="${arg#bootlabel=}" ;;
+    esac
+done
+
+echo "[init] Loading core storage & USB modules..."
+for mod in usb-storage uas xhci-hcd xhci-pci ehci-hcd ehci-pci sd_mod sr_mod iso9660 vfat fat nls_cp437 nls_iso8859-1 squashfs overlay loop; do
+    modprobe "$mod" 2>/dev/null || true
+done
+
+echo "[init] Searching for boot media with label '$BOOT_LABEL'..."
+BOOT_DEV=""
+i=0
+while [ "$i" -lt 30 ]; do
+    BOOT_DEV="$(blkid -L "$BOOT_LABEL" 2>/dev/null || true)"
+    if [ -n "$BOOT_DEV" ]; then
+        break
+    fi
+    sleep 1
+    i=$((i + 1))
+done
+
+if [ -z "$BOOT_DEV" ]; then
+    echo "[init] ERROR: Could not find boot media labeled '$BOOT_LABEL'!"
+    echo "[init] Available block devices:"
+    blkid || true
+    exec /bin/sh
+fi
+
+echo "[init] Mounting boot media $BOOT_DEV (read-only)..."
+mount -o ro "$BOOT_DEV" /mnt/boot
+
+SQUASH_PATH="/mnt/boot/live/filesystem.squashfs"
+if [ ! -f "$SQUASH_PATH" ]; then
+    echo "[init] ERROR: Missing $SQUASH_PATH on boot media!"
+    exec /bin/sh
+fi
+
+if [ "$TORAM" -eq 1 ]; then
+    echo "[init] Copying OS image into host RAM (you may unplug USB after boot)..."
+    mount -t tmpfs -o size=512M,mode=0755 tmpfs /mnt/toram 2>/dev/null || {
+        mkdir -p /mnt/toram
+        mount -t tmpfs -o size=512M,mode=0755 tmpfs /mnt/toram
+    }
+    cp "$SQUASH_PATH" /mnt/toram/filesystem.squashfs
+    SQUASH_PATH="/mnt/toram/filesystem.squashfs"
+    umount /mnt/boot
+fi
+
+echo "[init] Mounting read-only SquashFS root..."
+mount -t squashfs -o loop,ro "$SQUASH_PATH" /mnt/ro
+
+echo "[init] Creating ephemeral RAM overlay (zero persistence)..."
+mount -t tmpfs -o mode=0755,size=75% tmpfs /mnt/rw
+mkdir -p /mnt/rw/upper /mnt/rw/work
+mount -t overlay overlay -o lowerdir=/mnt/ro,upperdir=/mnt/rw/upper,workdir=/mnt/rw/work /mnt/root
+
+# Move virtual filesystems into the new root
+mkdir -p /mnt/root/proc /mnt/root/sys /mnt/root/dev /mnt/root/run
+mount --move /proc /mnt/root/proc
+mount --move /sys /mnt/root/sys
+mount --move /dev /mnt/root/dev
+mount --move /run /mnt/root/run
+
+echo "[init] Switching to hardened Tiny OS root..."
+exec switch_root /mnt/root /sbin/init
