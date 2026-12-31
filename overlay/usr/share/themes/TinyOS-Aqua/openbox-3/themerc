@@ -1,0 +1,21 @@
+# TinyOS-Aqua — macOS-inspired window decoration theme for labwc
+border.width: 1
+padding.width: 10
+padding.height: 6
+window.label.text.justify: center
+
+window.active.border.color: #94a3b8
+window.active.title.bg.color: #f1f5f9
+window.active.label.text.color: #0f172a
+window.active.button.unpressed.image.color: #ef4444
+window.active.button.close.unpressed.image.color: #ff5f57
+window.active.button.iconify.unpressed.image.color: #febc2e
+window.active.button.max.unpressed.image.color: #28c840
+
+window.inactive.border.color: #cbd5e1
+window.inactive.title.bg.color: #e2e8f0
+window.inactive.label.text.color: #64748b
+window.inactive.button.unpressed.image.color: #94a3b8
+
+window.active.button.layout: CMX
+window.inactive.button.layout: CMX
