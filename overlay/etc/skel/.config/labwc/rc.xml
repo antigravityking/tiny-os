@@ -1,0 +1,45 @@
+<?xml version="1.0"?>
+<labwc_config>
+  <theme>
+    <name>TinyOS-Aqua</name>
+    <cornerRadius>12</cornerRadius>
+    <font place="ActiveWindow">
+      <name>DejaVu Sans</name>
+      <size>10</size>
+      <weight>bold</weight>
+    </font>
+    <font place="InactiveWindow">
+      <name>DejaVu Sans</name>
+      <size>10</size>
+      <weight>normal</weight>
+    </font>
+  </theme>
+
+  <!-- macOS-style left-side traffic light buttons (Close, Minimize, Maximize) -->
+  <core>
+    <gap>12</gap>
+    <decoration>server</decoration>
+    <adaptiveSync>yes</adaptiveSync>
+    <reuseOutputMode>yes</reuseOutputMode>
+  </core>
+
+  <windowSwitcher show="yes" preview="yes" outlines="yes">
+    <fields>
+      <field content="type" width="25%"/>
+      <field content="title" width="75%"/>
+    </fields>
+  </windowSwitcher>
+
+  <windowRules>
+    <windowRule identifier="chromium" serverDecoration="yes">
+      <action name="Maximize"/>
+    </windowRule>
+  </windowRules>
+
+  <keyboard>
+    <keybind key="A-Tab"><action name="NextWindow"/></keybind>
+    <keybind key="A-F4"><action name="Close"/></keybind>
+    <keybind key="W-Return"><action name="Execute" command="foot"/></keybind>
+    <keybind key="W-b"><action name="Execute" command="/usr/local/bin/launch-chromium"/></keybind>
+  </keyboard>
+</labwc_config>
