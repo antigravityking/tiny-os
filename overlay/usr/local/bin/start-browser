@@ -1,0 +1,16 @@
+#!/bin/sh
+# Starts the Tiny OS macOS-inspired Wayland session (labwc + top menu bar + dock)
+# as the unprivileged 'browser' user.
+
+set -eu
+
+export XDG_RUNTIME_DIR="/run/user/$(id -u)"
+mkdir -p "$XDG_RUNTIME_DIR"
+chmod 0700 "$XDG_RUNTIME_DIR"
+
+export WLR_BACKENDS=drm,libinput
+export WLR_NO_HARDWARE_CURSORS=1
+export XDG_SESSION_TYPE=wayland
+export XDG_CURRENT_DESKTOP=labwc
+
+exec labwc -C "$HOME/.config/labwc"
