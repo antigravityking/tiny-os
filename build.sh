@@ -12,7 +12,7 @@ ALPINE_VERSION="${ALPINE_VERSION:-3.25}"
 ALPINE_MIRROR="${ALPINE_MIRROR:-https://dl-cdn.alpinelinux.org/alpine}"
 ARCH="x86_64"
 ISO_LABEL="TINYOS"
-MAX_ISO_BYTES=$((256 * 1024 * 1024)) # 256 MiB hard cap
+MAX_ISO_BYTES=$((238 * 1024 * 1024)) # 238 MiB hard cap
 
 SCRIPT_DIR="$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)"
 WORK_DIR="${WORK_DIR:-/tmp/tinyos-build}"
@@ -194,8 +194,11 @@ chmod +x "$INITRD_DIR/init"
 
 (cd "$INITRD_DIR" && find . | cpio -H newc -o 2>/dev/null | gzip -9 > "$ISO_DIR/boot/initrd.img")
 
-echo "==> Aggressively stripping unnecessary files to fit under 256 MiB..."
+echo "==> Aggressively stripping unnecessary files to fit under 238 MiB..."
 rm -rf "$ROOTFS/boot"/*
+
+# Remove huge linux-firmware blobs (easily 500-800 MB of already-compressed files!)
+rm -rf "$ROOTFS/lib/firmware"/*
 
 if [ -d "$ROOTFS/usr/lib/chromium/locales" ]; then
     find "$ROOTFS/usr/lib/chromium/locales" -type f ! -name 'en-US.pak' -delete
@@ -206,6 +209,8 @@ rm -rf \
     "$ROOTFS/usr/share/man" \
     "$ROOTFS/usr/share/info" \
     "$ROOTFS/usr/share/locale" \
+    "$ROOTFS/usr/share/gtk-doc" \
+    "$ROOTFS/usr/share/gir-1.0" \
     "$ROOTFS/usr/include" \
     "$ROOTFS/var/cache/apk"/* \
     "$ROOTFS/tmp"/* \
@@ -213,7 +218,11 @@ rm -rf \
     "$ROOTFS/lib/modules/$KVER/kernel/drivers/media" \
     "$ROOTFS/lib/modules/$KVER/kernel/drivers/bluetooth" \
     "$ROOTFS/lib/modules/$KVER/kernel/drivers/infiniband" \
-    "$ROOTFS/lib/modules/$KVER/kernel/drivers/gpu/drm/nouveau"
+    "$ROOTFS/lib/modules/$KVER/kernel/drivers/gpu/drm/nouveau" \
+    "$ROOTFS/lib/modules/$KVER/kernel/drivers/net/wireless"
+
+echo "==> Top 15 largest directories in rootfs (after stripping):"
+du -xhd 3 "$ROOTFS" 2>/dev/null | sort -hr | head -n 15
 
 echo "==> Compressing Tiny OS rootfs with SquashFS (xz + x86 BCJ filter)..."
 mksquashfs "$ROOTFS" "$ISO_DIR/live/filesystem.squashfs" \
@@ -253,16 +262,16 @@ echo ""
 
 ISO_BYTES="$(stat -c%s "$OUT_ISO")"
 ISO_MB=$((ISO_BYTES / 1024 / 1024))
-echo "Final ISO size: ${ISO_MB} MiB (${ISO_BYTES} bytes) / 256 MiB limit"
+echo "Final ISO size: ${ISO_MB} MiB (${ISO_BYTES} bytes) / 238 MiB limit"
 
 sha256sum "$OUT_ISO" > "$OUT_ISO.sha256"
 echo "SHA-256 written to: $OUT_ISO.sha256"
 
 if [ "$ISO_BYTES" -gt "$MAX_ISO_BYTES" ]; then
     echo ""
-    echo "ERROR: Final ISO exceeds the 256 MiB limit!"
+    echo "ERROR: Final ISO exceeds the 238 MiB limit!"
     exit 1
 fi
 
 echo ""
-echo "SUCCESS: $OUT_ISO fits within 256 MiB and is ready to flash with Rufus!"
+echo "SUCCESS: $OUT_ISO fits within 238 MiB and is ready to flash with Rufus!"
