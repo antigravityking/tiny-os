@@ -56,10 +56,11 @@ mkdir -p "$ROOTFS/etc/apk/keys"
 cp -a /etc/apk/keys/. "$ROOTFS/etc/apk/keys/"
 
 echo "==> Bootstrapping minimal Alpine v${ALPINE_VERSION} rootfs for Tiny OS..."
-apk --root "$ROOTFS" --initdb --arch "$ARCH" update
+# apk-tools v3 (Alpine 3.25+) uses --initdb with `add`
+apk --root "$ROOTFS" --arch "$ARCH" update || true
 
 # Core packages: macOS-inspired Wayland desktop (labwc + waybar + swaybg + foot) + Chromium
-apk --root "$ROOTFS" --no-cache add \
+apk --root "$ROOTFS" --arch "$ARCH" add --initdb --no-cache \
     alpine-base \
     busybox-suid \
     openrc \
