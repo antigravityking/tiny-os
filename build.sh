@@ -75,14 +75,12 @@ apk --root "$ROOTFS" --arch "$ARCH" add --initdb --no-cache \
     chromium \
     mesa-dri-gallium \
     mesa-egl \
-    mesa-gl \
     mesa-gbm \
     font-dejavu \
     ca-certificates \
     nftables \
     dhcpcd \
     iproute2 \
-    wpa_supplicant \
     util-linux \
     kbd-bkeymaps
 
@@ -211,15 +209,48 @@ rm -rf \
     "$ROOTFS/usr/share/locale" \
     "$ROOTFS/usr/share/gtk-doc" \
     "$ROOTFS/usr/share/gir-1.0" \
+    "$ROOTFS/usr/share/misc" \
     "$ROOTFS/usr/include" \
     "$ROOTFS/var/cache/apk"/* \
     "$ROOTFS/tmp"/* \
+    "$ROOTFS/usr/lib/gstreamer-1.0" \
     "$ROOTFS/lib/modules/$KVER/kernel/sound" \
     "$ROOTFS/lib/modules/$KVER/kernel/drivers/media" \
     "$ROOTFS/lib/modules/$KVER/kernel/drivers/bluetooth" \
     "$ROOTFS/lib/modules/$KVER/kernel/drivers/infiniband" \
     "$ROOTFS/lib/modules/$KVER/kernel/drivers/gpu/drm/nouveau" \
-    "$ROOTFS/lib/modules/$KVER/kernel/drivers/net/wireless"
+    "$ROOTFS/lib/modules/$KVER/kernel/drivers/gpu/drm/amd/amdgpu" \
+    "$ROOTFS/lib/modules/$KVER/kernel/drivers/gpu/drm/xe" \
+    "$ROOTFS/lib/modules/$KVER/kernel/drivers/net/wireless" \
+    "$ROOTFS/lib/modules/$KVER/kernel/drivers/staging" \
+    "$ROOTFS/lib/modules/$KVER/kernel/drivers/scsi/qla*" \
+    "$ROOTFS/lib/modules/$KVER/kernel/drivers/scsi/lpfc" \
+    "$ROOTFS/lib/modules/$KVER/kernel/drivers/scsi/bfa" \
+    "$ROOTFS/lib/modules/$KVER/kernel/drivers/scsi/mpt3sas" \
+    "$ROOTFS/lib/modules/$KVER/kernel/drivers/net/ethernet/mellanox" \
+    "$ROOTFS/lib/modules/$KVER/kernel/drivers/net/ethernet/qlogic" \
+    "$ROOTFS/lib/modules/$KVER/kernel/drivers/net/ethernet/broadcom" \
+    "$ROOTFS/lib/modules/$KVER/kernel/drivers/net/ethernet/marvell" \
+    "$ROOTFS/lib/modules/$KVER/kernel/drivers/net/ethernet/chelsio" \
+    "$ROOTFS/lib/modules/$KVER/kernel/drivers/net/ethernet/cisco" \
+    "$ROOTFS/lib/modules/$KVER/kernel/drivers/net/ethernet/netronome" \
+    "$ROOTFS/lib/modules/$KVER/kernel/drivers/net/ethernet/pensando" \
+    "$ROOTFS/lib/modules/$KVER/kernel/drivers/net/ethernet/solarflare" \
+    "$ROOTFS/lib/modules/$KVER/kernel/fs/ceph" \
+    "$ROOTFS/lib/modules/$KVER/kernel/fs/cifs" \
+    "$ROOTFS/lib/modules/$KVER/kernel/fs/nfs" \
+    "$ROOTFS/lib/modules/$KVER/kernel/fs/nfsd" \
+    "$ROOTFS/lib/modules/$KVER/kernel/fs/btrfs" \
+    "$ROOTFS/lib/modules/$KVER/kernel/fs/xfs" \
+    "$ROOTFS/lib/modules/$KVER/kernel/fs/ocfs2" \
+    "$ROOTFS/lib/modules/$KVER/kernel/fs/gfs2" \
+    "$ROOTFS/lib/modules/$KVER/kernel/fs/f2fs" \
+    "$ROOTFS/lib/modules/$KVER/kernel/net/ceph" \
+    "$ROOTFS/lib/modules/$KVER/kernel/net/mac80211" \
+    "$ROOTFS/lib/modules/$KVER/kernel/net/wireless"
+
+echo "==> Top 15 largest files in /usr/lib:"
+find "$ROOTFS/usr/lib" -type f -exec du -h {} + 2>/dev/null | sort -hr | head -n 15
 
 echo "==> Top 15 largest directories in rootfs (after stripping):"
 du -xhd 3 "$ROOTFS" 2>/dev/null | sort -hr | head -n 15
