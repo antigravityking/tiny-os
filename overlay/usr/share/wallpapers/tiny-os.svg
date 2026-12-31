@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+  <defs>
+    <linearGradient id="sky" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="32%" stop-color="#1e3a8a"/>
+      <stop offset="68%" stop-color="#6d28d9"/>
+      <stop offset="100%" stop-color="#0ea5e9"/>
+    </linearGradient>
+    <radialGradient id="glow1" cx="25%" cy="28%" r="48%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow2" cx="76%" cy="34%" r="45%">
+      <stop offset="0%" stop-color="#f472b6" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#f472b6" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow3" cx="55%" cy="85%" r="55%">
+      <stop offset="0%" stop-color="#818cf8" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#818cf8" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1920" height="1080" fill="url(#sky)"/>
+  <rect width="1920" height="1080" fill="url(#glow1)"/>
+  <rect width="1920" height="1080" fill="url(#glow2)"/>
+  <rect width="1920" height="1080" fill="url(#glow3)"/>
+  <path d="M-100 840 Q380 560 900 720 T1980 520 L2020 1120 L-100 1120 Z" fill="#ffffff" fill-opacity="0.06"/>
+  <path d="M-100 920 Q480 680 1080 820 T2020 660 L2020 1120 L-100 1120 Z" fill="#0f172a" fill-opacity="0.22"/>
+  <text x="960" y="530" font-family="DejaVu Sans, sans-serif" font-size="72" font-weight="300" letter-spacing="8" fill="#ffffff" fill-opacity="0.88" text-anchor="middle">Tiny OS</text>
+  <text x="960" y="576" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="400" letter-spacing="3" fill="#e2e8f0" fill-opacity="0.65" text-anchor="middle">FAST  ·  READ-ONLY  ·  MEMORY RESIDENT</text>
+</svg>
