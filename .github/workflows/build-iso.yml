@@ -1,0 +1,31 @@
+name: Build Tiny OS ISO
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container:
+      image: alpine:3.25
+      options: --privileged
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build Tiny OS ISO (must be <= 256 MiB)
+        run: |
+          chmod +x build.sh
+          ./build.sh
+
+      - name: Upload Tiny OS ISO and SHA-256 checksum
+        uses: actions/upload-artifact@v4
+        with:
+          name: tiny-os-iso
+          path: |
+            out/tiny-os.iso
+            out/tiny-os.iso.sha256
+          if-no-files-found: error
